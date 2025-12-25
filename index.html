@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Savings Planner - Plan Your Perfect December</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #c41e3a;
+            --secondary-color: #165b33;
+            --accent-color: #ffd700;
+            --background: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: var(--background);
+            border-bottom: 2px solid #e0e0e0;
+            overflow-x: auto;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            background: rgba(196, 30, 58, 0.1);
+        }
+
+        .tab.active {
+            background: var(--card-bg);
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card h3 {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #a01729;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        button.secondary {
+            background: var(--secondary-color);
+        }
+
+        button.secondary:hover {
+            background: #0f4326;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), var(--secondary-color));
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .monthly-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .month-card {
+            background: var(--background);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .month-card.saved {
+            border-color: var(--success);
+            background: #d4edda;
+        }
+
+        .month-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .month-card input {
+            text-align: center;
+            padding: 8px;
+        }
+
+        .gift-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .gift-item {
+            background: var(--background);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 15px;
+            align-items: start;
+        }
+
+        .gift-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .gift-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge.idea { background: #e3f2fd; color: #1976d2; }
+        .badge.need-to-buy { background: #fff3e0; color: #f57c00; }
+        .badge.purchased { background: #f3e5f5; color: #7b1fa2; }
+        .badge.wrapped { background: #e8f5e9; color: #388e3c; }
+        .badge.sent { background: #c8e6c9; color: #2e7d32; }
+
+        .gift-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .gift-actions button {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        .expense-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .expense-item {
+            background: var(--background);
+            padding: 15px;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .expense-item .category {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .expense-item .amount {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gift-item {
+                grid-template-columns: 1fr;
+            }
+
+            .expense-item {
+                grid-template-columns: 1fr auto;
+            }
+        }
+
+        .delete-btn {
+            background: var(--danger);
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+
+        .chart-container {
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--background);
+            border-radius: 8px;
+        }
+
+        .category-breakdown {
+            display: grid;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .category-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-bar .label {
+            min-width: 100px;
+            font-weight: 600;
+        }
+
+        .category-bar .bar {
+            flex: 1;
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .category-bar .fill {
+            height: 100%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎄 Holiday Savings Planner 🎁</h1>
+            <p>Start planning in January, celebrate stress-free in December!</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+            <button class="tab" onclick="switchTab('savings')">💰 Savings Plan</button>
+            <button class="tab" onclick="switchTab('gifts')">🎁 Gift List</button>
+            <button class="tab" onclick="switchTab('expenses')">📝 Expenses</button>
+            <button class="tab" onclick="switchTab('settings')">⚙️ Settings</button>
+        </div>
+
+        <div id="dashboard" class="tab-content active">
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <h3>Total Budget</h3>
+                    <div class="value" id="totalBudget">$0</div>
+                    <div class="label">Your savings goal</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Saved So Far</h3>
+                    <div class="value" id="totalSaved">$0</div>
+                    <div class="label">Current progress</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Spent</h3>
+                    <div class="value" id="totalSpent">$0</div>
+                    <div class="label">Expenses tracked</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Remaining</h3>
+                    <div class="value" id="remaining">$0</div>
+                    <div class="label">Available to spend</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📈 Savings Progress</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="savingsProgress" style="width: 0%">0%</div>
+                </div>
+                <p style="text-align: center; margin-top: 10px; color: var(--text-light);" id="progressText">
+                    Start setting your budget in the Savings Plan tab
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>🎯 Quick Stats</h2>
+                <div class="category-breakdown" id="categoryBreakdown">
+                    <div class="empty-state">
+                        <p>No expenses yet. Start tracking in the Expenses tab!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎁 Gift List Summary</h2>
+                <div id="giftSummary">
+                    <div class="empty-state">
+                        <p>No gifts added yet. Create your gift list in the Gift List tab!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="savings" class="tab-content">
+            <div class="card">
+                <h2>💰 Set Your Holiday Budget</h2>
+                <div class="form-group">
+                    <label>Total Budget Goal for December</label>
+                    <input type="number" id="budgetGoal" placeholder="e.g., 2000" min="0" step="0.01">
+                </div>
+                <button onclick="saveBudgetGoal()">Set Budget Goal</button>
+            </div>
+
+            <div class="card">
+                <h2>📅 Monthly Savings Tracker</h2>
+                <p style="margin-bottom: 20px; color: var(--text-light);">
+                    Track your monthly savings contributions. Mark each month as you save!
+                </p>
+                <div class="monthly-grid" id="monthlyTracker"></div>
+            </div>
+
+            <div class="card">
+                <h2>💵 Add Savings Contribution</h2>
+                <div class="form-group">
+                    <label>Month</label>
+                    <select id="savingsMonth">
+                        <option value="">Select month...</option>
+                        <option value="0">January</option>
+                        <option value="1">February</option>
+                        <option value="2">March</option>
+                        <option value="3">April</option>
+                        <option value="4">May</option>
+                        <option value="5">June</option>
+                        <option value="6">July</option>
+                        <option value="7">August</option>
+                        <option value="8">September</option>
+                        <option value="9">October</option>
+                        <option value="10">November</option>
+                        <option value="11">December</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount Saved</label>
+                    <input type="number" id="savingsAmount" placeholder="e.g., 150" min="0" step="0.01">
+                </div>
+                <button onclick="addSavings()">Add Savings</button>
+            </div>
+        </div>
+
+        <div id="gifts" class="tab-content">
+            <div class="card">
+                <h2>🎁 Add New Gift</h2>
+                <div class="form-group">
+                    <label>Recipient Name</label>
+                    <input type="text" id="giftRecipient" placeholder="e.g., Mom, John, Best Friend">
+                </div>
+                <div class="form-group">
+                    <label>Gift Idea</label>
+                    <input type="text" id="giftIdea" placeholder="e.g., Wireless Headphones">
+                </div>
+                <div class="form-group">
+                    <label>Budget for This Gift</label>
+                    <input type="number" id="giftBudget" placeholder="e.g., 100" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Actual Price (if purchased)</label>
+                    <input type="number" id="giftPrice" placeholder="Leave empty if not purchased yet" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Store/Link (optional)</label>
+                    <input type="text" id="giftStore" placeholder="e.g., Amazon, Target, www.store.com">
+                </div>
+                <button onclick="addGift()">Add Gift</button>
+            </div>
+
+            <div class="card">
+                <h2>📋 Your Gift List</h2>
+                <div class="gift-list" id="giftList">
+                    <div class="empty-state">
+                        <p>No gifts added yet. Add your first gift above!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="expenses" class="tab-content">
+            <div class="card">
+                <h2>📝 Log New Expense</h2>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="expenseCategory">
+                        <option value="Gifts">Gifts</option>
+                        <option value="Decorations">Decorations</option>
+                        <option value="Food & Drinks">Food & Drinks</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Wrapping">Wrapping Supplies</option>
+                        <option value="Cards">Cards & Postage</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="expenseDescription" placeholder="e.g., Gift for Mom">
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="expenseAmount" placeholder="e.g., 75.50" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="expenseDate">
+                </div>
+                <button onclick="addExpense()">Log Expense</button>
+            </div>
+
+            <div class="card">
+                <h2>💸 Expense History</h2>
+                <div class="expense-list" id="expenseList">
+                    <div class="empty-state">
+                        <p>No expenses logged yet. Add your first expense above!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="settings" class="tab-content">
+            <div class="card">
+                <h2>⚙️ Settings</h2>
+                <div class="form-group">
+                    <label>Planning Year</label>
+                    <input type="number" id="planningYear" value="2025" min="2025" max="2030">
+                </div>
+                <button onclick="saveSettings()">Save Settings</button>
+            </div>
+
+            <div class="card">
+                <h2>💾 Data Management</h2>
+                <p style="margin-bottom: 15px; color: var(--text-light);">
+                    Your data is saved locally in your browser.
+                </p>
+                <button onclick="exportData()">📥 Export Data</button>
+                <button onclick="importData()" class="secondary" style="margin-left: 10px;">📤 Import Data</button>
+                <input type="file" id="importFile" style="display: none;" accept=".json" onchange="handleImport(event)">
+                <hr style="margin: 20px 0;">
+                <button onclick="resetData()" class="delete-btn">🗑️ Reset All Data</button>
+            </div>
+
+            <div class="card">
+                <h2>ℹ️ About</h2>
+                <p style="color: var(--text-light); line-height: 1.6;">
+                    Holiday Savings Planner helps you plan and save for the holiday season throughout the year.
+                    Start in January, track your savings monthly, create your gift list, and monitor expenses
+                    to ensure a stress-free December celebration!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data structure
+        let appData = {
+            budgetGoal: 0,
+            monthlySavings: Array(12).fill(0),
+            gifts: [],
+            expenses: [],
+            settings: {
+                year: 2025
+            }
+        };
+
+        // Month names
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                           'July', 'August', 'September', 'October', 'November', 'December'];
+
+        // Load data on startup
+        window.addEventListener('load', () => {
+            loadData();
+            renderMonthlyTracker();
+            updateDashboard();
+            renderGiftList();
+            renderExpenseList();
+
+            // Set today's date as default for expense
+            document.getElementById('expenseDate').valueAsDate = new Date();
+        });
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            // Update dashboard when switching to it
+            if (tabName === 'dashboard') {
+                updateDashboard();
+            }
+        }
+
+        // Save/Load data
+        function saveData() {
+            localStorage.setItem('holidayPlannerData', JSON.stringify(appData));
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('holidayPlannerData');
+            if (saved) {
+                appData = JSON.parse(saved);
+                document.getElementById('budgetGoal').value = appData.budgetGoal;
+                document.getElementById('planningYear').value = appData.settings.year;
+            }
+        }
+
+        // Budget management
+        function saveBudgetGoal() {
+            const goal = parseFloat(document.getElementById('budgetGoal').value) || 0;
+            appData.budgetGoal = goal;
+            saveData();
+            updateDashboard();
+            alert('Budget goal saved successfully!');
+        }
+
+        // Monthly savings
+        function renderMonthlyTracker() {
+            const container = document.getElementById('monthlyTracker');
+            container.innerHTML = '';
+
+            monthNames.forEach((month, index) => {
+                const saved = appData.monthlySavings[index];
+                const card = document.createElement('div');
+                card.className = `month-card ${saved > 0 ? 'saved' : ''}`;
+                card.innerHTML = `
+                    <h4>${month}</h4>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--success); margin: 10px 0;">
+                        $${saved.toFixed(2)}
+                    </div>
+                    ${saved > 0 ? '<div style="color: var(--success);">✓ Saved</div>' :
+                                   '<div style="color: var(--text-light);">Not yet</div>'}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function addSavings() {
+            const month = document.getElementById('savingsMonth').value;
+            const amount = parseFloat(document.getElementById('savingsAmount').value);
+
+            if (month === '' || !amount || amount <= 0) {
+                alert('Please select a month and enter a valid amount');
+                return;
+            }
+
+            appData.monthlySavings[parseInt(month)] += amount;
+            saveData();
+            renderMonthlyTracker();
+            updateDashboard();
+
+            document.getElementById('savingsMonth').value = '';
+            document.getElementById('savingsAmount').value = '';
+            alert('Savings added successfully!');
+        }
+
+        // Gift management
+        function addGift() {
+            const recipient = document.getElementById('giftRecipient').value.trim();
+            const idea = document.getElementById('giftIdea').value.trim();
+            const budget = parseFloat(document.getElementById('giftBudget').value) || 0;
+            const price = parseFloat(document.getElementById('giftPrice').value) || 0;
+            const store = document.getElementById('giftStore').value.trim();
+
+            if (!recipient || !idea) {
+                alert('Please enter recipient name and gift idea');
+                return;
+            }
+
+            const gift = {
+                id: Date.now(),
+                recipient,
+                idea,
+                budget,
+                price,
+                store,
+                status: price > 0 ? 'purchased' : 'idea',
+                dateAdded: new Date().toISOString()
+            };
+
+            appData.gifts.push(gift);
+            saveData();
+            renderGiftList();
+            updateDashboard();
+
+            // Clear form
+            document.getElementById('giftRecipient').value = '';
+            document.getElementById('giftIdea').value = '';
+            document.getElementById('giftBudget').value = '';
+            document.getElementById('giftPrice').value = '';
+            document.getElementById('giftStore').value = '';
+        }
+
+        function renderGiftList() {
+            const container = document.getElementById('giftList');
+
+            if (appData.gifts.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No gifts added yet. Add your first gift above!</p></div>';
+                return;
+            }
+
+            container.innerHTML = appData.gifts.map(gift => `
+                <div class="gift-item">
+                    <div class="gift-info">
+                        <h4>${gift.recipient}</h4>
+                        <p style="margin: 5px 0;">${gift.idea}</p>
+                        <div class="gift-details">
+                            <span class="badge ${gift.status}">${getStatusLabel(gift.status)}</span>
+                            <span style="font-weight: 600;">Budget: $${gift.budget.toFixed(2)}</span>
+                            ${gift.price > 0 ? `<span style="color: var(--primary-color);">Actual: $${gift.price.toFixed(2)}</span>` : ''}
+                            ${gift.store ? `<span style="color: var(--text-light);">🏪 ${gift.store}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="gift-actions">
+                        <select onchange="updateGiftStatus(${gift.id}, this.value)" style="padding: 8px;">
+                            <option value="idea" ${gift.status === 'idea' ? 'selected' : ''}>💡 Idea</option>
+                            <option value="need-to-buy" ${gift.status === 'need-to-buy' ? 'selected' : ''}>🛒 Need to Buy</option>
+                            <option value="purchased" ${gift.status === 'purchased' ? 'selected' : ''}>✅ Purchased</option>
+                            <option value="wrapped" ${gift.status === 'wrapped' ? 'selected' : ''}>🎁 Wrapped</option>
+                            <option value="sent" ${gift.status === 'sent' ? 'selected' : ''}>📮 Sent</option>
+                        </select>
+                        <button class="delete-btn" onclick="deleteGift(${gift.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                'idea': '💡 Idea',
+                'need-to-buy': '🛒 Need to Buy',
+                'purchased': '✅ Purchased',
+                'wrapped': '🎁 Wrapped',
+                'sent': '📮 Sent'
+            };
+            return labels[status] || status;
+        }
+
+        function updateGiftStatus(id, status) {
+            const gift = appData.gifts.find(g => g.id === id);
+            if (gift) {
+                gift.status = status;
+                saveData();
+                renderGiftList();
+                updateDashboard();
+            }
+        }
+
+        function deleteGift(id) {
+            if (confirm('Are you sure you want to delete this gift?')) {
+                appData.gifts = appData.gifts.filter(g => g.id !== id);
+                saveData();
+                renderGiftList();
+                updateDashboard();
+            }
+        }
+
+        // Expense management
+        function addExpense() {
+            const category = document.getElementById('expenseCategory').value;
+            const description = document.getElementById('expenseDescription').value.trim();
+            const amount = parseFloat(document.getElementById('expenseAmount').value);
+            const date = document.getElementById('expenseDate').value;
+
+            if (!description || !amount || amount <= 0 || !date) {
+                alert('Please fill in all fields with valid values');
+                return;
+            }
+
+            const expense = {
+                id: Date.now(),
+                category,
+                description,
+                amount,
+                date,
+                dateAdded: new Date().toISOString()
+            };
+
+            appData.expenses.push(expense);
+            saveData();
+            renderExpenseList();
+            updateDashboard();
+
+            // Clear form
+            document.getElementById('expenseDescription').value = '';
+            document.getElementById('expenseAmount').value = '';
+            document.getElementById('expenseDate').valueAsDate = new Date();
+        }
+
+        function renderExpenseList() {
+            const container = document.getElementById('expenseList');
+
+            if (appData.expenses.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No expenses logged yet. Add your first expense above!</p></div>';
+                return;
+            }
+
+            // Sort by date (most recent first)
+            const sorted = [...appData.expenses].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            container.innerHTML = sorted.map(expense => `
+                <div class="expense-item">
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 5px;">${expense.description}</div>
+                        <div class="category">${expense.category} • ${new Date(expense.date).toLocaleDateString()}</div>
+                    </div>
+                    <div class="amount">$${expense.amount.toFixed(2)}</div>
+                    <button class="delete-btn" onclick="deleteExpense(${expense.id})">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteExpense(id) {
+            if (confirm('Are you sure you want to delete this expense?')) {
+                appData.expenses = appData.expenses.filter(e => e.id !== id);
+                saveData();
+                renderExpenseList();
+                updateDashboard();
+            }
+        }
+
+        // Dashboard updates
+        function updateDashboard() {
+            const totalSaved = appData.monthlySavings.reduce((sum, amount) => sum + amount, 0);
+            const totalSpent = appData.expenses.reduce((sum, exp) => sum + exp.amount, 0);
+            const remaining = totalSaved - totalSpent;
+            const progress = appData.budgetGoal > 0 ? (totalSaved / appData.budgetGoal) * 100 : 0;
+
+            document.getElementById('totalBudget').textContent = `$${appData.budgetGoal.toFixed(2)}`;
+            document.getElementById('totalSaved').textContent = `$${totalSaved.toFixed(2)}`;
+            document.getElementById('totalSpent').textContent = `$${totalSpent.toFixed(2)}`;
+            document.getElementById('remaining').textContent = `$${remaining.toFixed(2)}`;
+
+            const progressBar = document.getElementById('savingsProgress');
+            const cappedProgress = Math.min(progress, 100);
+            progressBar.style.width = `${cappedProgress}%`;
+            progressBar.textContent = `${cappedProgress.toFixed(1)}%`;
+
+            const progressText = document.getElementById('progressText');
+            if (appData.budgetGoal === 0) {
+                progressText.textContent = 'Start setting your budget in the Savings Plan tab';
+            } else if (progress >= 100) {
+                progressText.textContent = '🎉 Congratulations! You\'ve reached your savings goal!';
+            } else {
+                const remaining = appData.budgetGoal - totalSaved;
+                progressText.textContent = `You need to save $${remaining.toFixed(2)} more to reach your goal`;
+            }
+
+            // Update category breakdown
+            updateCategoryBreakdown();
+
+            // Update gift summary
+            updateGiftSummary();
+        }
+
+        function updateCategoryBreakdown() {
+            const container = document.getElementById('categoryBreakdown');
+
+            if (appData.expenses.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No expenses yet. Start tracking in the Expenses tab!</p></div>';
+                return;
+            }
+
+            const categoryTotals = {};
+            appData.expenses.forEach(exp => {
+                categoryTotals[exp.category] = (categoryTotals[exp.category] || 0) + exp.amount;
+            });
+
+            const totalSpent = appData.expenses.reduce((sum, exp) => sum + exp.amount, 0);
+
+            container.innerHTML = Object.entries(categoryTotals)
+                .sort((a, b) => b[1] - a[1])
+                .map(([category, amount]) => {
+                    const percentage = (amount / totalSpent) * 100;
+                    return `
+                        <div class="category-bar">
+                            <div class="label">${category}</div>
+                            <div class="bar">
+                                <div class="fill" style="width: ${percentage}%">
+                                    $${amount.toFixed(2)}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+        }
+
+        function updateGiftSummary() {
+            const container = document.getElementById('giftSummary');
+
+            if (appData.gifts.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No gifts added yet. Create your gift list in the Gift List tab!</p></div>';
+                return;
+            }
+
+            const statusCounts = {
+                'idea': 0,
+                'need-to-buy': 0,
+                'purchased': 0,
+                'wrapped': 0,
+                'sent': 0
+            };
+
+            appData.gifts.forEach(gift => {
+                statusCounts[gift.status]++;
+            });
+
+            const totalBudget = appData.gifts.reduce((sum, gift) => sum + gift.budget, 0);
+            const totalSpent = appData.gifts.reduce((sum, gift) => sum + gift.price, 0);
+
+            container.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                    <div style="background: var(--background); padding: 15px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color);">${appData.gifts.length}</div>
+                        <div style="color: var(--text-light);">Total Gifts</div>
+                    </div>
+                    <div style="background: var(--background); padding: 15px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color);">$${totalBudget.toFixed(2)}</div>
+                        <div style="color: var(--text-light);">Total Budget</div>
+                    </div>
+                    <div style="background: var(--background); padding: 15px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--success);">${statusCounts.purchased + statusCounts.wrapped + statusCounts.sent}</div>
+                        <div style="color: var(--text-light);">Purchased</div>
+                    </div>
+                    <div style="background: var(--background); padding: 15px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--warning);">${statusCounts.idea + statusCounts['need-to-buy']}</div>
+                        <div style="color: var(--text-light);">Still Needed</div>
+                    </div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    ${Object.entries(statusCounts).map(([status, count]) =>
+                        count > 0 ? `<span class="badge ${status}">${getStatusLabel(status)}: ${count}</span>` : ''
+                    ).join('')}
+                </div>
+            `;
+        }
+
+        // Settings
+        function saveSettings() {
+            appData.settings.year = parseInt(document.getElementById('planningYear').value);
+            saveData();
+            alert('Settings saved successfully!');
+        }
+
+        // Data management
+        function exportData() {
+            const dataStr = JSON.stringify(appData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `holiday-planner-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importData() {
+            document.getElementById('importFile').click();
+        }
+
+        function handleImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (confirm('This will replace all your current data. Are you sure?')) {
+                        appData = imported;
+                        saveData();
+                        location.reload();
+                    }
+                } catch (error) {
+                    alert('Error importing data. Please check the file format.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetData() {
+            if (confirm('Are you sure you want to reset all data? This cannot be undone!')) {
+                if (confirm('Really sure? All your savings, gifts, and expenses will be deleted!')) {
+                    localStorage.removeItem('holidayPlannerData');
+                    location.reload();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
